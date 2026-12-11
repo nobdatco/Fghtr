@@ -1,0 +1,10 @@
+{
+  "name": "Istrit Payter",
+  "short_name": "Istrit Payter",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000001",
+  "theme_color": "#000001",
+  "icons": [{ "src": "./arcade.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }]
+}

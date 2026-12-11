@@ -1,0 +1,28 @@
+{
+  "gameTitle": "Istrit Payter",
+  "subtitle": "Street fighter showdown",
+  "accentColor": "#40ff00",
+  "showTouchControls": true,
+  "showPlayerTwoControls": false,
+  "controlOpacity": 0.72,
+  "controlScale": 1,
+  "characters": [
+    {
+      "id": "malupiton",
+      "name": "Malupiton",
+      "enabled": true,
+      "health": 100,
+      "speed": 1,
+      "notes": ""
+    },
+    {
+      "id": "ken",
+      "name": "Ken",
+      "enabled": true,
+      "health": 100,
+      "speed": 1,
+      "notes": ""
+    }
+  ],
+  "customData": {}
+}

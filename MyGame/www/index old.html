@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Istrit Payter by Andrei/IJI</title>
+    <style>
+        html,
+body {
+  font-family: "Arcade Interlaced";
+  margin: 0;
+  padding: 0;
+
+  width: 100vw;
+  height: 100dvh; 
+
+  overflow: hidden;
+
+  background-color: rgb(0, 0, 1);
+
+  display: block;
+}
+main{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+        canvas {
+          transform: scale(1.5) translateY(50%);
+          background-color: black;
+          object-fit: contain;
+          image-rendering: crisp-edges;
+          image-rendering: pixelated;
+          position: absolute ;
+          z-index: 101;
+          width: 50vw;
+          height: 61vh;
+          margin-top: 30px;
+          border: solid 1px blue;
+          border-radius: 5px;
+          font-family: "Arcade Interlaced";
+        }
+          img{
+            display: none;
+          }
+          .arcade{
+            rotate: 0.5deg;
+            position: relative;
+            display:none;
+          }
+          .forms{
+            
+            font-family: Arial, Helvetica, sans-serif;
+          }
+          .forms select, .forms button{
+            display: none;
+          }
+
+          /* Onscreen Controls Settings Panel */
+          .onscreen-controls-panel {
+            position: fixed;
+            display: none;
+            top: 10px;
+            left: 25vw;
+            background-color: rgba(0, 0, 0, 0.9);
+            border: 2px solid rgb(64, 255, 0);
+            border-radius: 5px;
+            padding: 15px;
+            z-index: 500;
+            min-width: 300px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: rgb(64, 255, 0);
+          }
+
+          .onscreen-controls-panel h3 {
+            margin: 0 0 15px 0;
+            font-size: 14px;
+            text-align: center;
+            border-bottom: 1px solid rgb(64, 255, 0);
+            padding-bottom: 10px;
+          }
+
+          .slider-group {
+            margin-bottom: 15px;
+          }
+
+          .slider-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 12px;
+          }
+
+          .slider-label-text {
+            flex: 1;
+          }
+
+          .slider-value {
+            margin-left: 10px;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: right;
+          }
+
+          .slider-input {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, rgb(100, 100, 100), rgb(64, 255, 0));
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+          }
+
+          .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgb(64, 255, 0);
+            cursor: pointer;
+            border: 2px solid black;
+          }
+
+          .slider-input::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgb(64, 255, 0);
+            cursor: pointer;
+            border: 2px solid black;
+          }
+
+          .moveLists {
+            top: 65%;
+            transform: scale(0.5);
+            display: flex;
+            flex-wrap: wrap;           /* allow items to wrap to new rows */
+            position: fixed;
+            left: 2.5vw;
+            z-index: 130;
+            width: 70vw;              /* 3 items × (100px + 2×10px margin) = ~360px */
+            /* adjust width as needed */
+}
+
+.moveListsP2 {
+            top: 30vh;
+            display: none;
+            flex-wrap: wrap;           /* allow items to wrap to new rows */
+            position: fixed;
+            left: 8vw;
+            transform: scale(0.5);
+            z-index: 130;
+            width: 480px;              /* 3 items × (100px + 2×10px margin) = ~360px */
+            /* adjust width as needed */
+}
+          .move{
+            opacity: 100%;
+            position: absolute;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100px;
+           top:50px;
+            border-radius: 100%;
+            border: 2px solid black;
+            height: 100px;
+            align-content: center;
+            justify-content: center;
+            text-align: center;
+            justify-items: center;
+            align-items: center;
+            
+            
+            background-image: url("./images/joystick/blue.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+          }
+          
+          .move.clicked{
+             background-image: url("./images/joystick/red.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+            transform: scale(1.2);
+            background-color: red;
+          }
+
+          .move1{
+            opacity: 20%;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 130px;
+            font-weight: bold;
+            border-radius: 100%;
+            border: 2px solid black;
+            height: 130px;
+            
+            align-content: center;
+            justify-content: center;
+            text-align: center;
+            justify-items: center;
+            align-items: center;
+            
+           
+
+             background-image: url("./images/joystick/white.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+          }
+
+          #start1, #select1{
+            background-image: url("./images/joystick/blue.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+          }
+          
+
+          .move1.clicked, #start1.clicked, #select1.clicked{
+            background-image: url("./images/joystick/red.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+            transform: scale(1.2);
+            background-color: red;
+          }
+
+          .move2{
+            opacity: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100px;
+            font-weight: bold;
+            border-radius: 100%;
+            border: 2px solid black;
+            height: 100px;
+            align-content: center;
+            justify-content: center;
+            text-align: center;
+            justify-items: center;
+            align-items: center;
+            background-color: rgb(94, 250, 16);
+           
+            background-image: url("./images/joystick/white.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+          }
+          .move2:hover{
+            transform: scale(1.2);
+            background-color: red;
+          }
+
+          .move2.clicked{
+            background-image: url("./images/joystick/red.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+            transform: scale(1.2);
+            background-color: red;
+          }
+
+          .movePlayer{
+            opacity: 20%;
+           display: none;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100px;
+            margin: 10px;
+            border-radius: 100%;
+            border: 2px solid black;
+            height: 100px;
+            align-content: center;
+            justify-content: center;
+            text-align: center;
+            justify-items: center;
+            align-items: center;
+            background-color: White;
+            transition: all 0.1s ease-in-out;
+          }
+          .movePlayer input[type="checkbox"] {
+            accent-color: #007bff;
+           width: 30%;
+           border-radius: 20px;
+           height: 30%;
+          }
+          .movePlayer:hover{
+            transform: scale(1.2);
+            background-color: red;
+          }
+          .moveTitle{
+            position: absolute;
+            left: 5%;
+            font-size: 3vw;
+            color: White;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+            top: -5vh;
+          }
+
+          .movebtnsP1{
+            top: -33vh;
+            display: flex;
+            position: relative;
+            transform: rotate(-45deg);
+            gap: 5vh;
+            right: -125vh;
+            flex-wrap: wrap;           /* allow items to wrap to new rows */
+            position: fixed;
+           
+            z-index: 130;
+            width: 100vh;   
+          }
+
+          .move.disabled, .move2.disabled, .move1.disabled, #joystick.disabled {
+        pointer-events: none;   /* prevent clicks/taps */
+        opacity: 0.4;           /* faded out look */
+        cursor: not-allowed;    /* optional, shows user can't click */
+    }
+
+        
+  #joystick {
+  
+  width: 6vw;
+  height: 12vh;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid white;
+  border-radius: 50%;
+  opacity: 20%;
+  position: fixed;
+  bottom: 25vh;
+  left: 15vw;
+  z-index: 200;
+  touch-action: none;
+  background-image: url("./images/joystick/placer.png");
+  background-size: cover;     /* Makes the image cover the div */
+  background-position: center; /* Centers the image */
+  
+}
+
+
+#knob {
+  content: url('./images/joystick/handle.png');
+  width: 8vw;
+  height: 15vh;
+  
+  background: yellow;
+  border: 2px solid black;
+  border-radius: 50%;
+  position: absolute;
+  opacity: 100%;
+  top: 18%;
+  z-index: 205;
+  left: 24%;
+  transform: translate(-25.5%, -20%);
+}
+.screenJoystick{
+  position: fixed;
+ z-index: 105;
+ top: 20vh;
+ left: 1vw;
+ font-family: Arial, Helvetica, sans-serif;
+ color: rgb(64, 255, 0);
+}
+
+.screenJoystickP2{
+  position: fixed;
+  display: none;
+ z-index: 105;
+ top: 20vh;
+ right: 1vw;
+ font-family: Arial, Helvetica, sans-serif;
+ color: rgb(64, 255, 0);
+}
+
+.screenJoystickController{
+  position: fixed;
+ z-index: 105;
+ display: none;
+top: 40vh;
+ left: 1vw;
+ font-family: Arial, Helvetica, sans-serif;
+ font-size: small;
+ color: rgb(64, 255, 0);
+}
+
+
+.move.active {
+  background-color: red !important;
+}
+
+    </style>
+<div id="notice" style="
+     display:none;
+     background:#020fff;
+     color:white;
+     padding:12px;
+     font-family: 'Courier New', Courier, monospace;
+     position:fixed;
+     z-index: 1005;
+     top:20px; right:20px;
+     border-radius:6px;">
+</div>
+    <div class="screenJoystick">
+<label>
+   P1 Control
+  <br>
+  <input type="radio" name="joystickToggle" value="on" > On
+</label>
+<br>
+<label>
+  <input type="radio" name="joystickToggle" value="off" checked> Off
+</label>
+    </div>
+
+    <div class="screenJoystickP2">
+<label>
+   P2 Control
+  <br>
+  <input type="radio" name="joystick2Toggle" value="on" > On
+</label>
+<br>
+<label>
+  <input type="radio" name="joystick2Toggle" value="off" checked> Off
+</label>
+    </div>
+
+    <div class="screenJoystickController">
+<label>
+  Control Panel
+  <br>
+  <input type="radio" name="controlPanelToggle" value="on" > On
+</label>
+<br>
+<label>
+  <input type="radio" name="controlPanelToggle" value="off" checked> Off
+</label>
+    </div>
+    
+        <script defer type="module"src="./src/index.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas width="384" height="224"></canvas>
+    <img src="./arcade.png" alt="arcade" class="arcade"/>
+  </main>
+ 
+<div id="joystick" style="display: none;">
+  <div id="knob"></div>
+</div>
+  
+  <div class="scrninput" style="display:none">
+  <div class="moveLists">
+    <div class="moveTitle"> </div>
+    <div class="movePlayer">
+        <input id="ken" type="checkbox" name="fighter" value="Ken"/>
+        <lagel for="ken">P1</lagel>
+      </div>
+      <div class="movePlayer">
+        <input id="malupiton" type="checkbox" name="fighter" value="Malupiton"/>
+        <lagel for="malupiton">P1</lagel>
+        
+      </div>
+      <div class="move1" style="top:-75px;right: -125%; position: absolute; " id="start1">Start</div>
+       <div class="move1"  style="top:75px;right: -125%; position: absolute" id="select1">Select</div>
+      <div class="move" style="top:50px;right: 52%; display: none;" id="jump">Up</div>
+  <div class="move" style="top:160px;right: 30%; display: none;"  id="mFor">Right</div>
+  <div class="move" style="top:160px;left: 5%; display: none;" id="mBack">Left</div>
+  <div class="move" style="top:160px;left: 27%; display: none;" id="crouchDown">Down</div>
+  
+  <div class="movebtnsP1">   <div class="move1" id="AP1">A</div>
+  <div class="move1"  id="BP1">B</div>
+  <div class="move1" id="CP1">C</div>
+  <div class="move1" id="DP1">D</div>
+   
+</div>
+
+  </div>
+
+  <div class="moveListsP2">
+    <div class="moveTitle"> Player 2 Test Control</div>
+    <div class="movePlayer">
+        <input id="ken" type="checkbox" name="fighter" value="Ken"/>
+        <lagel for="ken">P1</lagel>
+      </div>
+      <div class="movePlayer">
+        <input id="malupiton" type="checkbox" name="fighter" value="Malupiton"/>
+        <lagel for="malupiton">P2</lagel>
+      </div>
+    <div class="move" style="top:50px;right: 52%" id="jumpP2">Up</div>
+  <div class="move" style="top:160px;right: 30%"  id="mForP2">Right</div>
+  <div class="move" style="top:160px;left: 5%" id="mBackP2">Left</div>
+  <div class="move" style="top:160px;left: 27%" id="crouchDownP2">Down</div>
+<div class="movebtnsP1">   <div class="move2"  id="AP2">A</div>
+  <div class="move2" id="BP2">B</div>
+  <div class="move2"  id="CP2">C</div>
+  <div class="move2" id="DP2">D</div>
+ <div class="move2" style="top:160px;left: 27%; " id="start2">Start</div>
+  <div class="move2"  style="top:160px;left: 27%; " id="select2">Select</div></div>
+
+  </div>
+  <form class="forms">
+      <select id="state-dropdown"name="state"></select>
+      <button type="submit" >Transition!</button>
+    </form>
+
+    <!-- Onscreen Controls Settings Panel -->
+    <div class="onscreen-controls-panel">
+      <h3>ONSCREEN CONTROLS</h3>
+      
+      <div class="slider-group">
+        <div class="slider-label">
+          <span class="slider-label-text">TRANSPARENCY:</span>
+          <span class="slider-value" id="transparency-value">20%</span>
+        </div>
+        <input 
+          type="range" 
+          id="button-transparency-slider" 
+          class="slider-input"
+          min="0" 
+          max="100" 
+          value="20"
+          step="5"
+        />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span class="slider-label-text">BUTTON SIZE:</span>
+          <span class="slider-value" id="size-value">100%</span>
+        </div>
+        <input 
+          type="range" 
+          id="button-size-slider" 
+          class="slider-input"
+          min="50" 
+          max="200" 
+          value="100"
+          step="10"
+        />
+      </div>
+    </div>
+    </div>
+   
+    <img src="./images/malupiton2.png" alt="malupiton" />
+   
+    <img src="./images/payatas-stage.png" alt="payatas-stage"/>
+    <img src="./images/moa-stage.png" alt="moa-stage"/>
+    <img src="./images/bohol-stage.png" alt="bohol-stage"/>
+    <img src="./images/tondo-stage.png" alt="tondo-stage"/>
+    <img src="./images/final-stage.png" alt="final-stage"/>
+
+    <img src="./images/intro.png" alt="intro"/>
+    <img src="./images/hitSplash.png" alt="hitsplash"/>
+    <img src="./images/fxSprites.png" alt="fxSplash"/>
+    <img src="./images/misc.png" alt="misc"/>
+    <img src="./images/golem.png" alt="golem" />
+    <img src="./images/shadow.png" alt="shadow"/>
+    <img src="./images/background.png" alt="background" />
+
+    <audio 
+    id="stage-payatas" 
+    src="./sounds/stage/stage-payatas.ogg" 
+    preload="auto" 
+    loop></audio>  
+
+      <audio 
+    id="stage-bohol" 
+    src="./sounds/stage/stage-bohol.ogg" 
+    preload="auto" 
+    loop></audio>  
+
+    <audio 
+    id="stage-boss" 
+    src="./sounds/stage/stage-boss.ogg" 
+    preload="auto" 
+    loop></audio>  
+
+    <audio 
+    id="stage-entity-carabao" 
+    src="./sounds/stage/entity/carabao.ogg" 
+    preload="auto"></audio>  
+
+    <audio 
+    id="stage-pasay" 
+    src="./sounds/stage/stage-pasay.ogg" 
+    preload="auto" 
+    loop></audio>  
+
+     <audio 
+    id="stage-tondo" 
+    src="./sounds/stage/stage-tondo.ogg" 
+    preload="auto" 
+    loop></audio>  
+
+     <audio 
+    id="sound-fighter-heavy-attack" 
+    src="./sounds/attacks/heavy-attack.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-fighter-heavy-kick-hit" 
+    src="./sounds/attacks/heavy-kick-hit.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-fighter-heavy-punch-hit" 
+    src="./sounds/attacks/heavy-punch-hit.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-fighter-land" 
+    src="./sounds/attacks/land.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-fighter-landKnockup" 
+    src="./sounds/attacks/landKnockup.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-fighter-light-attack" 
+    src="./sounds/attacks/light-attack.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-fighter-light-kick-hit" 
+    src="./sounds/attacks/light-kick-hit.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-fighter-light-punch-hit" 
+    src="./sounds/attacks/light-punch-hit.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-frying-pan-hit" 
+    src="./sounds/attacks/fryingPanHit.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-malupiton-knock-lift" 
+    src="./sounds/attacks/malupiton/knockLift.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-knock-lift-down" 
+    src="./sounds/attacks/malupiton/knockLiftDown.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-headbutt" 
+    src="./sounds/attacks/malupiton/malupiton-headbutt.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-headbutt-dash" 
+    src="./sounds/attacks/malupiton/malupiton-headbutt-dash.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-lightning-struck" 
+    src="./sounds/stage/entity/lightningStruck.ogg" 
+    preload="auto" 
+    ></audio> 
+    
+     <audio 
+    id="sound-fight" 
+    src="./sounds/fight.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-round1" 
+    src="./sounds/round1.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round2" 
+    src="./sounds/round2.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round3" 
+    src="./sounds/round3.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round4" 
+    src="./sounds/round4.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round5" 
+    src="./sounds/round5.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round6" 
+    src="./sounds/round6.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round7" 
+    src="./sounds/round7.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round8" 
+    src="./sounds/round8.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round9" 
+    src="./sounds/round9.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-round10" 
+    src="./sounds/round10.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-win" 
+    src="./sounds/sound-win.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-lose" 
+    src="./sounds/sound-lose.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-perfect" 
+    src="./sounds/sound-perfect.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-malupiton-special-1" 
+    src="./sounds/attacks/malupiton/malupitonSP1.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="game-start" 
+    src="./sounds/game-start.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="game-start2" 
+    src="./sounds/game-start2.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="music-intro" 
+    src="./sounds/music-intro2.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="music-character-select" 
+    src="./sounds/music-character-select.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-choose" 
+    src="./sounds/sound-choose.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-select" 
+    src="./sounds/sound-select.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="super-activate" 
+    src="./sounds/super-activate.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="super-skill-add" 
+    src="./sounds/super-skill-add.mp3" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="super-skill-max" 
+    src="./sounds/super-skill-max.mp3" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="super-launch" 
+    src="./sounds/super-launch.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="choose-fighter" 
+    src="./sounds/choose-fighter.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-teleport" 
+    src="./sounds/sound-teleport.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-special-2" 
+    src="./sounds/attacks/malupiton/malupitonSP2.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-special-3" 
+    src="./sounds/attacks/malupiton/malupitonSP3.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-hyperskill-1" 
+    src="./sounds/attacks/malupiton/malupitonHS1.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-slash-hit" 
+    src="./sounds/attacks/slash-hit.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-slash" 
+    src="./sounds/attacks/slash.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-burn" 
+    src="./sounds/attacks/burnSound.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-flame" 
+    src="./sounds/attacks/flameSound.ogg" 
+    preload="auto" 
+    ></audio> 
+
+     <audio 
+    id="sound-tornado" 
+    src="./sounds/attacks/tornado.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-groundCrash" 
+    src="./sounds/attacks/groundCrash.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-malupiton-death" 
+    src="./sounds/attacks/malupiton/malupitonDEAD.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-golem-death" 
+    src="./sounds/attacks/golem/golemDEAD.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="music-vs" 
+    src="./sounds/music-vs.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="music-win" 
+    src="./sounds/music-win.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="music-gameover" 
+    src="./sounds/music-gameover.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-golem-special-1" 
+    src="./sounds/attacks/golem/golemSP1.ogg" 
+    preload="auto" 
+    ></audio> 
+     <audio 
+    id="sound-golem-special-2" 
+    src="./sounds/attacks/golem/golemSP2.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="sound-golem-hyperskill-1" 
+    src="./sounds/attacks/golem/golemHS1.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="sound-golem-hyperskill-2" 
+    src="./sounds/attacks/golem/golemHS2.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    
+    <audio 
+    id="voice-malupiton" 
+    src="./sounds/charSelect/char-malupiton.ogg" 
+    preload="auto" 
+    ></audio> 
+     <audio 
+    id="voice-dambi" 
+    src="./sounds/charSelect/char-dambi.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-golem" 
+    src="./sounds/charSelect/char-golem.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-babygiant" 
+    src="./sounds/charSelect/char-babygiant.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-otlum" 
+    src="./sounds/charSelect/char-otlum.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-lamok" 
+    src="./sounds/charSelect/char-lamok.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-pinunongpuds" 
+    src="./sounds/charSelect/char-pinunongpuds.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-mamaoni" 
+    src="./sounds/charSelect/char-mamaoni.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-daddytyga" 
+    src="./sounds/charSelect/char-daddytyga.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-nabunturan" 
+    src="./sounds/charSelect/char-nabunturan.ogg" 
+    preload="auto" 
+    ></audio> 
+
+    <audio 
+    id="voice-litex" 
+    src="./sounds/stage/voiceover/vo-litex.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-bohol" 
+    src="./sounds/stage/voiceover/vo-bohol.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-cubao" 
+    src="./sounds/stage/voiceover/vo-cubao.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-pasay" 
+    src="./sounds/stage/voiceover/vo-pasay.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-binangonan" 
+    src="./sounds/stage/voiceover/vo-binangonan.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-final" 
+    src="./sounds/stage/voiceover/vo-biringan.ogg" 
+    preload="auto" 
+    ></audio> 
+    <audio 
+    id="voice-tondo" 
+    src="./sounds/stage/voiceover/vo-tondo.ogg" 
+    preload="auto" 
+    ></audio> 
+
+
+  </body>
+
+
+</html>
+
